@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en" class="notr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#B5586B">
+<title>STEPZY — Step Up Your Vibe</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Shared SVG Symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="hexS" viewBox="0 0 100 112">
+      <path d="M50 5 L93 30 L93 82 L50 107 L7 82 L7 30 Z" fill="#fff" stroke="var(--hexS)" stroke-width="8" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="starLogo" viewBox="0 0 32 32">
+      <path d="M16 1 C17.5 11.5 20.5 14.5 31 16 C20.5 17.5 17.5 20.5 16 31 C14.5 20.5 11.5 17.5 1 16 C11.5 14.5 14.5 11.5 16 1 Z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ================= LOGO PRELOADER ================= -->
+<div id="preloader" class="preloader" aria-label="Loading STEPZY">
+  <svg class="pre-star"><use href="#starLogo"/></svg>
+  <div class="pre-word">STEPZY</div>
+</div>
+
+<!-- ================= NAVBAR (No Login link — asks on Checkout) ================= -->
+<header id="navbar" class="navbar">
+  <button class="nav-logo" data-nav="home" aria-label="STEPZY Home">
+    <svg><use href="#starLogo"/></svg>
+    <span>STEPZY</span>
+  </button>
+
+  <nav class="nav-links" aria-label="Main navigation">
+    <button class="nav-btn active" data-nav="home"><span class="lbl">Home</span></button>
+    <button class="nav-btn" data-nav="product"><span class="lbl">Shop</span></button>
+    <button class="nav-btn" data-nav="wishlist">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span class="lbl">Wishlist</span>
+      <span id="navWishCnt" class="nav-pill-cnt empty">0</span>
+    </button>
+    <button class="nav-btn" data-nav="bag">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="lbl">Bag</span>
+      <span id="navBagCnt" class="nav-pill-cnt empty">0</span>
+    </button>
+    <button class="nav-btn" data-nav="orders">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      <span class="lbl">Track</span>
+      <span id="navOrderCnt" class="nav-pill-cnt empty">0</span>
+    </button>
+  </nav>
+</header>
+
+<!-- ================= VIEW 1: WEARCOMET-INSPIRED LANDING PAGE (/) ================= -->
+<main id="view-home" data-route="/" class="view active landing theme-bg">
+  <!-- Ticker Marquee -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>★ STEPZY ORIGINAL DROPS</span>
+      <span>FREE DELIVERY OVER ₹4,999</span>
+      <span>7-DAY EASY SIZE EXCHANGES</span>
+      <span>CRAFTED FOR STUDENTS & FAMILIES</span>
+      <span>PLUSHFOAM ALL-DAY COMFORT</span>
+      <span>★ STEPZY ORIGINAL DROPS</span>
+      <span>FREE DELIVERY OVER ₹4,999</span>
+      <span>7-DAY EASY SIZE EXCHANGES</span>
+      <span>CRAFTED FOR STUDENTS & FAMILIES</span>
+      <span>PLUSHFOAM ALL-DAY COMFORT</span>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="land-hero">
+    <div>
+      <div class="land-eyebrow">★ SMALL-BATCH INDIAN SNEAKERS · 7 COLOURWAYS</div>
+      <h1 class="land-h1">STEP UP<span>YOUR VIBE.</span></h1>
+      <p class="land-lead">
+        Bold, cloud-soft sneakers crafted for college campuses, family outings, and everyday city miles. Direct from our studio to your doorstep.
+      </p>
+      <div class="land-ctas">
+        <button class="btn-primary" data-nav="product">
+          Explore Interactive Studio
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+        <button class="btn-secondary" id="scrollDropsBtn">Browse Menu (7 Drops)</button>
+      </div>
+      <div class="land-stats">
+        <div class="land-stat"><strong>₹4,999+</strong><span>Honest Pricing</span></div>
+        <div class="land-stat"><strong>240g</strong><span>Plushfoam Sole</span></div>
+        <div class="land-stat"><strong>4.9 ★</strong><span>1,200+ Local Pairs</span></div>
+      </div>
+    </div>
+
+    <div class="land-visual">
+      <div class="land-halo"></div>
+      <img id="landHeroImg" class="land-shoe" src="./shoes/burgundy.png" alt="STEPZY Ruby Pulse">
+      <div id="landSwatches" class="land-swatches" aria-label="Quick colourway preview"></div>
+    </div>
+  </section>
+
+  <!-- Editorial Vibe Edit (replaces Stepzy Menu) -->
+  <section id="dropsSection" class="land-section">
+    <div class="sec-head">
+      <div>
+        <p>CURATED SPOTLIGHT</p>
+        <h2>Built for Every Mood</h2>
+      </div>
+      <button class="btn-secondary" data-nav="product">Open Full Studio →</button>
+    </div>
+    <div class="vibe-grid">
+      <div class="vibe-card dark" id="vibeCard1">
+        <div>
+          <span class="vibe-tag">BESTSELLER · 04</span>
+          <h3>Ruby Pulse</h3>
+          <p>Deep burgundy suede, rose-gold star hardware, and all-day Plushfoam bounce.</p>
+          <div class="vibe-price">₹5,499</div>
+        </div>
+        <img class="vibe-shoe" src="./shoes/burgundy.png" alt="STEPZY Ruby Pulse">
+      </div>
+      <div class="vibe-card" id="vibeCard2">
+        <div>
+          <span class="vibe-tag">NEW DROP · 05</span>
+          <h3>Lilac Float</h3>
+          <p>Soft lavender suede & cream knit built for campus walks and weekend fits.</p>
+          <div class="vibe-price">₹5,199</div>
+        </div>
+        <img class="vibe-shoe" src="./shoes/lavender.png" alt="STEPZY Lilac Float">
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story -->
+  <section class="land-section">
+    <div class="sec-head">
+      <div>
+        <p>OUR STORY</p>
+        <h2>Built Neighbourhood-First</h2>
+      </div>
+    </div>
+    <div class="story-grid">
+      <div class="story-card">
+        <h3>From a local design table to your everyday rotation.</h3>
+        <p>
+          STEPZY started with one simple idea: students and families shouldn't have to pay ₹14,000 for sneakers that look sharp and feel like clouds. Every pair is assembled in small batches with our custom Plushfoam midsole, breathable knit upper, and 100% recycled laces.
+        </p>
+        <p>
+          Whether you're sprinting to a morning lecture at JLU, walking Bhopal with family, or dressing up for the weekend — STEPZY is built to keep up.
+        </p>
+        <div class="pill-tags">
+          <span class="pill-tag">Plushfoam Cushion</span>
+          <span class="pill-tag">Breathable Knit</span>
+          <span class="pill-tag">Recycled Laces</span>
+          <span class="pill-tag">UK 6 – UK 12</span>
+        </div>
+      </div>
+      <div class="story-card dark">
+        <h3>Why STEPZY?</h3>
+        <p>Zero retail markups. Direct studio dispatch. Free size exchanges within 7 days if your fit isn't 100% spot-on.</p>
+        <p style="color:var(--gold);font-weight:800;">Open Daily · 10:00 AM – 9:00 PM IST</p>
+        <div class="pill-tags">
+          <span class="pill-tag">Same-Day Bhopal Dispatch</span>
+          <span class="pill-tag">Pan-India Shipping</span>
+          <span class="pill-tag">Live Order Tracking</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Order, Timings, Area & Contact -->
+  <section class="land-section">
+    <div class="sec-head">
+      <div>
+        <p>HOW TO ORDER · TIMINGS · STUDIO</p>
+        <h2>Order in 3 Easy Steps</h2>
+      </div>
+    </div>
+    <div class="info-3">
+      <div class="info-box">
+        <span class="info-num">01</span>
+        <h4>Pick Colourway & Size</h4>
+        <p>Browse our 7 colourways in the Studio, pick your UK size (UK 6–12), and add your pair to the Bag.</p>
+      </div>
+      <div class="info-box">
+        <span class="info-num">02</span>
+        <h4>Quick OTP Checkout</h4>
+        <p>Review your Bag, apply FLAT400 for ₹400 off, edit sizes anytime, and verify with 1-step OTP checkout.</p>
+      </div>
+      <div class="info-box">
+        <span class="info-num">03</span>
+        <h4>Live Order Tracking</h4>
+        <p>Track your pair live from Packed → Shipped → Out for Delivery → Delivered right inside STEPZY.</p>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="info-box">
+        <h4>Studio Timings</h4>
+        <p>Monday – Sunday<br><strong>10:00 AM – 9:00 PM IST</strong><br>Walk-in size trials welcome all week.</p>
+      </div>
+      <div class="info-box">
+        <h4>Delivery Area</h4>
+        <p><strong>Same-Day Express:</strong> Bhopal & Chandapura<br><strong>Pan-India:</strong> 3–5 business days via BlueDart Express.</p>
+      </div>
+      <div class="info-box">
+        <h4>Phone & Studio Map</h4>
+        <p>Jagran Lakecity University, Chandapura, Bhopal<br>Phone: <strong>+91 98765 43210</strong></p>
+        <a class="contact-link" href="https://maps.google.com/?q=Jagran+Lakecity+University+Chandapura+Bhopal" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT'RE THEY SAYING? Auto-Scrolling Carousel -->
+  <section class="say-wrap" aria-label="Customer testimonials">
+    <div class="say-inner">
+      <h2 class="say-heading">WHAT’RE THEY SAYING?</h2>
+      <div class="say-viewport">
+        <div id="sayTrack" class="say-track"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proper Multi-Column Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><svg><use href="#starLogo"/></svg> STEPZY</div>
+        <p style="font-size:14px;line-height:1.65;color:rgba(255,255,255,0.68);max-width:300px;">
+          Step Up Your Vibe. Small-batch plushfoam sneakers designed for students, families, and everyday city miles.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <button data-nav="home">Home</button>
+        <button data-nav="product">Shop Studio</button>
+        <button data-nav="wishlist">Wishlist</button>
+        <button data-nav="bag">Your Bag</button>
+        <button data-nav="orders">Track Order</button>
+      </div>
+      <div class="footer-col">
+        <h4>Visit Studio</h4>
+        <p>Jagran Lakecity University,</p>
+        <p>Chandapura, Bhopal, MP</p>
+        <p>Mon–Sun: 10 AM – 9 PM</p>
+        <a href="https://maps.google.com/?q=Jagran+Lakecity+University+Chandapura+Bhopal" target="_blank" rel="noopener" style="color:#F4C430;font-weight:700;margin-top:4px;">Google Maps ↗</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <p>Phone: +91 98765 43210</p>
+        <p>Free 7-day size exchanges</p>
+        <p>Use code <strong>FLAT400</strong> for ₹400 off</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 STEPZY Footwear. All rights reserved. Prices in ₹ (INR).</span>
+      <span>Website created by <strong>Vedika Prithyani</strong></span>
+    </div>
+  </footer>
+</main>
+
+<!-- ================= VIEW 2: PRODUCT STUDIO (/product) ================= -->
+<section id="view-product" data-route="/product" class="view stage pre theme-bg" aria-label="STEPZY Sneaker Colourway Selector">
+  <!-- Big Visible Price Block -->
+  <div class="prod-price-big tl">
+    <div id="bigPrice" class="prod-price-amt">₹5,499</div>
+    <button id="openDetailsFromPrice" class="prod-price-tag">★ Get at <span id="discPrice">₹5,099</span> · Code FLAT400</button>
+  </div>
+
+  <aside class="prod tr">
+    <div class="prod-list" style="margin-top:0">
+      <div class="prod-row head">
+        <div class="hex">
+          <svg class="hx"><use href="#hexS"/></svg>
+          <div class="hin"><span class="mask"><span id="pNum" class="prod-num">04</span></span></div>
+        </div>
+        <div class="prod-meta">
+          <span class="mask"><span id="pName" class="prod-name">Ruby Pulse</span></span>
+          <span class="mask"><span id="pSub" class="prod-sub">STEPZY · BURGUNDY</span></span>
+        </div>
+      </div>
+
+      <div class="prod-row feat">
+        <div class="hex">
+          <svg class="hx"><use href="#hexS"/></svg>
+          <div class="hin">
+            <svg class="ficon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a5 5 0 0 1-.5-9.97A6 6 0 0 1 20 11a4 4 0 0 1-2.5 8Z"/></svg>
+          </div>
+        </div>
+        <div class="prod-meta">
+          <span class="feat-title">Plushfoam sole</span>
+          <span class="feat-sub">CUSHION</span>
+        </div>
+      </div>
+
+      <div class="prod-row feat">
+        <div class="hex">
+          <svg class="hx"><use href="#hexS"/></svg>
+          <div class="hin">
+            <svg class="ficon" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="4" r="1.7"/>
+              <circle cx="8" cy="8" r="1.7"/><circle cx="12" cy="8" r="1.7"/><circle cx="16" cy="8" r="1.7"/>
+              <circle cx="4" cy="12" r="1.7"/><circle cx="8" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="16" cy="12" r="1.7"/><circle cx="20" cy="12" r="1.7"/>
+              <circle cx="8" cy="16" r="1.7"/><circle cx="12" cy="16" r="1.7"/><circle cx="16" cy="16" r="1.7"/>
+              <circle cx="12" cy="20" r="1.7"/>
+            </svg>
+          </div>
+        </div>
+        <div class="prod-meta">
+          <span class="feat-title">Breathable knit</span>
+          <span class="feat-sub">UPPER</span>
+        </div>
+      </div>
+
+      <div class="prod-row feat">
+        <div class="hex">
+          <svg class="hx"><use href="#hexS"/></svg>
+          <div class="hin">
+            <svg class="ficon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </div>
+        </div>
+        <div class="prod-meta">
+          <span class="feat-title">Recycled laces</span>
+          <span class="feat-sub">ECO</span>
+        </div>
+      </div>
+
+      <button id="openDetailsBtn" class="details-trigger">+ Product Details & Offers</button>
+    </div>
+  </aside>
+
+  <div class="hero-box">
+    <div id="giant" class="giant c" aria-hidden="true"></div>
+    <div id="shadow" class="shadow c"></div>
+    <div id="shoeWrap" class="shoeWrap c"><div id="shoeFloat" class="shoeFloat"></div></div>
+  </div>
+
+  <div class="sel c">
+    <button id="prevBtn" class="arr" aria-label="Previous colourway">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div id="rail" class="rail">
+      <div id="track" class="track">
+        <div id="pill" class="pill">
+          <div class="pill-glyph"><div class="pill-ring"></div></div>
+          <span class="pill-lbl">Select</span>
+        </div>
+      </div>
+    </div>
+    <button id="nextBtn" class="arr" aria-label="Next colourway">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <p id="prodDesc" class="desc bl">
+    Deep burgundy suede with rose-gold star hardware.<br>
+    Dual-density Plushfoam sole built for all-day city miles.
+  </p>
+
+  <div class="actions-row">
+    <button id="sizeBtn" class="act act-size bl">
+      <span class="key">X</span>
+      <span id="sizeBtnLbl">Size: UK 9</span>
+    </button>
+    <button id="bagBtn" class="act act-bag br">
+      <span id="bagKey" class="key">B<span id="bagBadge" class="badge">0</span></span>
+      <span>Add to bag<span id="prodPrice" class="price">₹5,499</span></span>
+    </button>
+  </div>
+</section>
+
+<!-- ================= VIEW 3: NIKE-STYLE BAG PAGE (/bag) ================= -->
+<section id="view-bag" data-route="/bag" class="view clean-page theme-bg">
+  <div class="clean-wrap">
+    <div id="bagContent" class="clean-card"></div>
+  </div>
+</section>
+
+<!-- ================= VIEW 3B: FULL-PAGE CHECKOUT DETAILS (/checkout) ================= -->
+<section id="view-checkout" data-route="/checkout" class="view clean-page theme-bg">
+  <div class="clean-wrap clean-card">
+    <h1 class="nike-h" style="font-size:30px;margin-bottom:6px;">Delivery & Checkout</h1>
+    <p style="color:#707072;font-size:14px;margin-bottom:28px;">Enter your delivery details to complete your STEPZY order.</p>
+    <div class="chk-grid">
+      <form id="checkoutForm" class="chk-form-grid">
+        <div>
+          <input id="chkName" class="chk-input" type="text" required placeholder="Full Name">
+        </div>
+        <div>
+          <input id="chkPhone" class="chk-input" type="tel" required placeholder="+91 Mobile Number">
+        </div>
+        <div class="chk-full">
+          <input id="chkLine1" class="chk-input" type="text" required placeholder="House / Flat No., Building / Hostel Name">
+        </div>
+        <div class="chk-full">
+          <input id="chkLine2" class="chk-input" type="text" required placeholder="Area / Landmark (e.g. Jagran Lakecity University, Chandapura)">
+        </div>
+        <div>
+          <input id="chkCity" class="chk-input" type="text" required value="Bhopal" placeholder="City">
+        </div>
+        <div>
+          <input id="chkPin" class="chk-input" type="text" required maxlength="6" value="462044" placeholder="Pincode">
+        </div>
+        <div class="chk-full">
+          <p style="font-size:13px;font-weight:700;margin-bottom:10px;color:#555;">Address Type</p>
+          <div class="chk-pills" id="addrTypePills">
+            <button type="button" class="chk-pill on" data-val="Home">Home</button>
+            <button type="button" class="chk-pill" data-val="Hostel / Campus">Hostel / Campus</button>
+            <button type="button" class="chk-pill" data-val="Work">Work</button>
+          </div>
+        </div>
+        <div class="chk-full">
+          <p style="font-size:13px;font-weight:700;margin-bottom:10px;color:#555;">Payment Method</p>
+          <div class="chk-pills" id="payTypePills">
+            <button type="button" class="chk-pill on" data-val="UPI / GPay">UPI / GPay</button>
+            <button type="button" class="chk-pill" data-val="Cash on Delivery">Cash on Delivery</button>
+            <button type="button" class="chk-pill" data-val="Card">Credit / Debit Card</button>
+          </div>
+        </div>
+        <div class="chk-full" style="margin-top:8px;">
+          <button type="submit" class="nike-black-btn">Confirm & Place Order</button>
+        </div>
+      </form>
+      <div id="checkoutSummary" style="background:#f8f8f8;border-radius:18px;padding:26px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VIEW 4: WISHLIST PAGE (/wishlist) ================= -->
+<section id="view-wishlist" data-route="/wishlist" class="view page-shell theme-bg">
+  <div class="page-wrap">
+    <h1 class="page-title">Your Wishlist</h1>
+    <p class="page-sub">Saved STEPZY colourways</p>
+    <div id="wishContent"></div>
+  </div>
+</section>
+
+<!-- ================= VIEW 5: ORDER TRACKING (/orders) ================= -->
+<section id="view-orders" data-route="/orders" class="view clean-page theme-bg">
+  <div class="clean-wrap">
+    <h1 class="page-title">Order Tracking</h1>
+    <p class="page-sub">Live dispatch updates from STEPZY Studio, Bhopal to your doorstep.</p>
+    <div id="ordersContent"></div>
+  </div>
+</section>
+
+<!-- Size Picker Modal -->
+<div id="sizeModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="sizeTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="sizeTitle">Select Your Size (UK / IND)</h3>
+      <button id="closeModal" class="modal-close" aria-label="Close">✕</button>
+    </div>
+    <div class="size-grid" id="sizeGrid"></div>
+    <p class="modal-note">True to size with a plushfoam cushioned collar. You can also edit shoe sizes anytime inside your Bag.</p>
+  </div>
+</div>
+
+<!-- Nike-Style Minimal White Login Modal (Triggered on Proceed to Buy) -->
+<div id="loginModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+  <div class="nike-login-modal">
+    <button id="closeLoginModal" class="nike-login-close" aria-label="Close">✕</button>
+    <svg class="nike-login-logo"><use href="#starLogo"/></svg>
+    <h3 id="loginModalTitle">Log in to your account</h3>
+    <p class="nike-login-sub">Get personalised picks & faster checkout</p>
+
+    <form id="cometLoginForm">
+      <div id="loginStep1">
+        <div class="nike-field">
+          <label for="loginContact">Enter 10-digit mobile number</label>
+          <div class="nike-phone-box">
+            <span>+91</span>
+            <input id="loginContact" type="tel" maxlength="10" required placeholder="9876543210">
+          </div>
+        </div>
+        <button type="button" id="sendOtpBtn" class="nike-black-btn">Get OTP</button>
+      </div>
+      <div id="loginStep2" style="display:none">
+        <p class="nike-login-sub" style="margin-bottom:14px;">Enter 4-digit OTP sent to <strong>+91 <span id="otpTarget"></span></strong> (Demo: <strong>1234</strong>)</p>
+        <div class="nike-field">
+          <label for="loginOtp">One-Time Password</label>
+          <div class="nike-phone-box">
+            <input id="loginOtp" type="text" maxlength="4" value="1234" style="text-align:center;letter-spacing:0.4em;">
+          </div>
+        </div>
+        <button type="submit" class="nike-black-btn">Verify & Continue</button>
+      </div>
+    </form>
+    <p class="nike-terms">By entering this site, you agree to the <strong>Terms & Conditions</strong> and <strong>Privacy Policy</strong></p>
+  </div>
+</div>
+
+<!-- Product Details & Offers Slide-Over Drawer -->
+<div id="detailsDrawer" class="drawer-bg" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <div class="drawer">
+    <div class="modal-head">
+      <h3 id="drawerTitle">Ruby Pulse — Details</h3>
+      <button id="closeDrawer" class="modal-close" aria-label="Close">✕</button>
+    </div>
+
+    <div class="coupon-card">
+      <div>
+        <strong id="drawerCouponPrice">Get it at: ₹5,099.00</strong>
+        <span>Apply <strong>FLAT400</strong> at checkout to avail.</span>
+      </div>
+      <button id="applyCouponBtn" class="copy-code-btn">APPLY</button>
+    </div>
+
+    <div class="drawer-ctas">
+      <button id="drawerAddBtn" class="cta-outline">ADD TO CART</button>
+      <button id="drawerBuyBtn" class="cta-yellow">BUY NOW</button>
+    </div>
+
+    <div class="perk-box">
+      <div class="perk-row">↻ <span>Free 7-day returns and exchanges</span></div>
+      <div class="perk-row">🚚 <span>Free shipping on all STEPZY pairs</span></div>
+      <div class="perk-row">📦 <span>Delivery in 3–5 days (Same-day in Bhopal)</span></div>
+    </div>
+
+    <div class="acc-item open">
+      <button class="acc-head"><span>PRODUCT DETAILS</span><span class="acc-plus">+</span></button>
+      <div class="acc-body" id="drawerDesc">Sculpted Plushfoam midsole with responsive heel cushioning, breathable engineered knit collar, and signature STEPZY star emblem.</div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-head"><span>MATERIALS</span><span class="acc-plus">+</span></button>
+      <div class="acc-body">Premium vegan suede overlays, breathable 3D mesh upper, dual-density EVA Plushfoam sole, and 100% recycled flat cotton laces.</div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-head"><span>SHIPPING, RETURNS & EXCHANGES</span><span class="acc-plus">+</span></button>
+      <div class="acc-body">Free pan-India delivery in 3–5 business days. Same-day express dispatch in Bhopal & Chandapura. Free 7-day hassle-free size exchanges.</div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-head"><span>CANVAS & CARE</span><span class="acc-plus">+</span></button>
+      <div class="acc-body">Wipe gently with a damp microfiber cloth and mild soap. Air dry away from direct sunlight. Do not machine wash.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="measure" aria-hidden="true"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
